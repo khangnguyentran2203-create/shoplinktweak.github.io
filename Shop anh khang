@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shop Link Tweak</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif; 
+      background: #0f1220; 
+      color: #fff; 
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    header {
+      text-align: center;
+      padding: 20px 0;
+    }
+    
+    header h1 {
+      color: #00e5ff;
+      font-size: 28px;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    
+    header p {
+      color: #aaa;
+      margin: 10px 0 0;
+      font-size: 14px;
+    }
+    
+    /* SĐT Liên hệ - MỤC ĐẦU TIÊN */
+    .contact-section {
+      background: linear-gradient(135deg, #1c2150 0%, #252a5e 100%);
+      border-radius: 12px;
+      padding: 25px;
+      margin: 20px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      border-left: 4px solid #00e5ff;
+      text-align: center;
+    }
+    
+    .contact-title {
+      color: #ffd54f;
+      font-size: 20px;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    
+    .phone-number {
+      font-size: 28px;
+      color: #7CFF7C;
+      font-weight: bold;
+      margin: 15px 0;
+      display: block;
+      text-decoration: none;
+      transition: all 0.3s;
+    }
+    
+    .phone-number:hover {
+      color: #00ff88;
+      text-shadow: 0 0 15px rgba(124, 255, 124, 0.5);
+    }
+    
+    .contact-note {
+      color: #aaa;
+      font-size: 14px;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    
+    /* Ảnh nhỏ */
+    .small-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      border: 2px solid #00e5ff;
+      margin: 15px auto;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 5px 15px rgba(0, 229, 255, 0.2);
+    }
+    
+    /* Nút chính */
+    .main-btn {
+      display: flex;
+      align-items: center;
+      background: linear-gradient(90deg, #1c2150, #252a5e);
+      color: white;
+      padding: 18px;
+      border-radius: 12px;
+      margin: 20px 0;
+      text-decoration: none;
+      border: 2px solid #00e5ff;
+      transition: all 0.3s;
+      box-shadow: 0 5px 15px rgba(0, 229, 255, 0.2);
+    }
+    
+    .main-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 229, 255, 0.3);
+      background: linear-gradient(90deg, #252a5e, #2d336b);
+    }
+    
+    .btn-icon {
+      font-size: 30px;
+      margin-right: 15px;
+      color: #00e5ff;
+    }
+    
+    .btn-content {
+      flex: 1;
+      text-align: left;
+    }
+    
+    .btn-title {
+      font-size: 20px;
+      font-weight: bold;
+      display: block;
+    }
+    
+    .btn-desc {
+      font-size: 14px;
+      color: #aaa;
+      margin-top: 5px;
+      display: block;
+    }
+    
+    /* Badge */
+    .badge {
+      background: linear-gradient(90deg, #ff416c, #e94560);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-left: 10px;
+      display: inline-block;
+    }
+    
+    .badge-new {
+      background: linear-gradient(90deg, #ffd700, #ff9900);
+      color: #000;
+    }
+    
+    /* Card sản phẩm */
+    .card {
+      background: linear-gradient(135deg, #1c2150 0%, #252a5e 100%);
+      border-radius: 12px;
+      padding: 25px;
+      margin: 20px 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      border-left: 4px solid #00e5ff;
+    }
+    
+    .title {
+      font-size: 22px;
+      color: #ffd54f;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    
+    .price-option {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border-left: 3px solid #7CFF7C;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .period {
+      color: #ccc;
+      font-size: 16px;
+    }
+    
+    .price {
+      font-size: 20px;
+      color: #7CFF7C;
+      font-weight: bold;
+    }
+    
+    .price-usd {
+      font-size: 14px;
+      color: #aaa;
+      margin-left: 5px;
+    }
+    
+    .features {
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .feature-item {
+      margin: 8px 0;
+      color: #ddd;
+      padding-left: 20px;
+      position: relative;
+    }
+    
+    .feature-item::before {
+      content: '✅';
+      position: absolute;
+      left: 0;
+      color: #7CFF7C;
+    }
+    
+    .feature-item.pro {
+      color: #ffd54f;
+    }
+    
+    .feature-item.pro::before {
+      content: '👑';
+      color: #ffd700;
+    }
+    
+    /* Nút hành động */
+    .action-btn {
+      background: linear-gradient(90deg, #00e5ff, #0077ff);
+      color: white;
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 15px;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .action-btn:hover {
+      background: linear-gradient(90deg, #00c4ff, #0055ff);
+      transform: translateY(-2px);
+    }
+    
+    .action-btn.fluorite {
+      background: linear-gradient(90deg, #9b59b6, #8e44ad);
+    }
+    
+    .action-btn.fluorite:hover {
+      background: linear-gradient(90deg, #8e44ad, #732d91);
+    }
+    
+    .back-btn {
+      color: #00e5ff;
+      text-decoration: none;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+    }
+    
+    .back-btn:hover {
+      color: #00c4ff;
+      transform: translateX(-5px);
+    }
+    
+    /* Ẩn hiện màn hình */
+    .screen {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    
+    .screen.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 20px;
+      border-top: 1px solid #2a2f5a;
+    }
+    
+    .domain-link {
+      color: #00e5ff;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 10px;
+      transition: all 0.3s;
+    }
+    
+    .domain-link:hover {
+      color: #00c4ff;
+      text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+    }
+    
+    .copyright {
+      color: #666;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Màn hình 1: Trang chính -->
+  <div class="container">
+    <div id="screen1" class="screen active">
+      <header>
+        <h1>Shop Link Tweak</h1>
+        <p>Shop chính thức - Mua sản phẩm trực tuyến</p>
+      </header>
+      
+      <!-- SĐT LIÊN HỆ - MỤC ĐẦU TIÊN -->
+      <div class="contact-section">
+        <div class="contact-title">📞 LIÊN HỆ MUA HÀNG</div>
+        <a href="tel:0986740642" class="phone-number">
+          0986 740 642
+        </a>
+        <div class="contact-note">
+          Gọi ngay hoặc nhắn tin Zalo để được tư vấn<br>
+          Hỗ trợ 24/7 - Thanh toán COD & Chuyển khoản
+        </div>
+      </div>
+      
+      <!-- ẢNH NHỎ -->
+      <img src="https://i.ibb.co/MxGyrttx/IMG-3125.jpg" 
+           alt="Shop Link Tweak" 
+           class="small-image">
+      
+      <!-- NÚT CHỌN HẠNG MỤC -->
+      <a href="#" onclick="showScreen('screen2')" class="main-btn">
+        <div class="btn-icon">📦</div>
+        <div class="btn-content">
+          <span class="btn-title">MIGUL</span>
+          <span class="btn-desc">Công cụ hiển thị giá theo thời gian</span>
+        </div>
+        <div style="font-size: 24px; color: #00e5ff;">→</div>
+      </a>
+      
+      <a href="#" onclick="showScreen('screenFluorite')" class="main-btn">
+        <div class="btn-icon">🎮</div>
+        <div class="btn-content">
+          <span class="btn-title">FLUORITE <span class="badge badge-new">HOT</span></span>
+          <span class="btn-desc">Game enhancement tools & features</span>
+        </div>
+        <div style="font-size: 24px; color: #9b59b6;">→</div>
+      </a>
+      
+      <div class="footer">
+        <a href="https://shoplinktweak.com" class="domain-link" target="_blank">
+          shoplinktweak.com
+        </a>
+        <div class="copyright">
+          © 2024 Shop Link Tweak - Chính thức phát hành
+        </div>
+      </div>
+    </div>
+    
+    <!-- Màn hình 2: Chọn gói Migul -->
+    <div id="screen2" class="screen">
+      <a href="#" onclick="showScreen('screen1')" class="back-btn">
+        ← Quay lại trang chủ
+      </a>
+      
+      <header>
+        <h1>Chọn gói Migul</h1>
+        <p>Lựa chọn gói phù hợp với nhu cầu của bạn</p>
+      </header>
+      
+      <a href="#" onclick="showScreen('screenLite')" class="main-btn">
+        <div class="btn-icon">💡</div>
+        <div class="btn-content">
+          <span class="btn-title">Migul Lite</span>
+          <span class="btn-desc">Gói cơ bản - Hiển thị giá theo ngày/tuần/tháng</span>
+        </div>
+        <div style="font-size: 24px; color: #00e5ff;">→</div>
+      </a>
+      
+      <a href="#" onclick="showScreen('screenPro')" class="main-btn">
+        <div class="btn-icon">🚀</div>
+        <div class="btn-content">
+          <span class="btn-title">Migul Pro</span>
+          <span class="btn-desc">Gói cao cấp - Đầy đủ tính năng & hỗ trợ 24/7</span>
+        </div>
+        <div style="font-size: 24px; color: #00e5ff;">→</div>
+      </a>
+    </div>
+    
+    <!-- Màn hình 3: Fluorite chọn gói -->
+    <div id="screenFluorite" class="screen">
+      <a href="#" onclick="showScreen('screen1')" class="back-btn">
+        ← Quay lại trang chủ
+      </a>
+      
+      <header>
+        <h1>Chọn gói Fluorite</h1>
+        <p>Game enhancement tools & features</p>
+      </header>
+      
+      <a href="#" onclick="showScreen('screenFluoriteLite')" class="main-btn">
+        <div class="btn-icon">🥫</div>
+        <div class="btn-content">
+          <span class="btn-title">Fluorite Lite</span>
+          <span class="btn-desc">Basic game enhancement features</span>
+        </div>
+        <div style="font-size: 24px; color: #9b59b6;">→</div>
+      </a>
+      
+      <a href="#" onclick="showScreen('screenFluoritePro')" class="main-btn">
+        <div class="btn-icon">👑</div>
+        <div class="btn-content">
+          <span class="btn-title">Fluorite Pro <span class="badge">BÁN CHẠY</span></span>
+          <span class="btn-desc">Advanced game features & capabilities</span>
+        </div>
+        <div style="font-size: 24px; color: #9b59b6;">→</div>
+      </a>
+    </div>
+    
+    <!-- Màn hình 4: Migul Lite -->
+    <div id="screenLite" class="screen">
+      <a href="#" onclick="showScreen('screen2')" class="back-btn">
+        ← Quay lại chọn gói
+      </a>
+      
+      <header>
+        <h1>Migul Lite</h1>
+        <p>Gói cơ bản - Phù hợp cho shop nhỏ</p>
+      </header>
+      
+      <div class="card">
+        <div class="title">Giá Migul Lite</div>
+        
+        <div class="price-option">
+          <span class="period">Theo ngày</span>
+          <span class="price">50.000đ</span>
+        </div>
+        
+        <div class="price-option">
+          <span class="period">Theo tuần</span>
+          <span class="price">150.000đ</span>
+        </div>
+        
+        <div class="price-option">
+          <span class="period">Theo tháng</span>
+          <span class="price">350.000đ</span>
+        </div>
+        
+        <button class="action-btn" onclick="buyNow('Migul Lite', 350000)">
+          💳 Mua ngay
+        </button>
+        
+        <div class="contact-note" style="text-align: center; margin-top: 15px;">
+          📞 Liên hệ: <strong>0986 740 642</strong> để được tư vấn
+        </div>
+      </div>
+    </div>
+    
+    <!-- Màn hình 5: Migul Pro -->
+    <div id="screenPro" class="screen">
+      <a href="#" onclick="showScreen('screen2')" class="back-btn">
+        ← Quay lại chọn gói
+      </a>
+      
+      <header>
+        <h1>Migul Pro</h1>
+        <p>Gói cao cấp - Chuyên nghiệp & đầy đủ tính năng</p>
+      </header>
+      
+      <div class="card">
+        <div class="title">Giá Migul Pro</div>
+        
+        <div class="price-option">
+          <span class="period">Theo tuần</span>
+          <span class="price">215.000đ</span>
+        </div>
+        
+        <div class="price-option">
+          <span class="period">Theo tháng</span>
+          <span class="price">450.000đ</span>
+        </div>
+        
+        <button class="action-btn" onclick="buyNow('Migul Pro', 450000)">
+          🚀 Mua ngay
+        </button>
+        
+        <div class="contact-note" style="text-align: center; margin-top: 15px;">
+          📞 Liên hệ: <strong>0986 740 642</strong> để được tư vấn
+        </div>
+      </div>
+    </div>
+    
+    <!-- Màn hình 6: Fluorite Lite -->
+    <div id="screenFluoriteLite" class="screen">
+      <a href="#" onclick="showScreen('screenFluorite')" class="back-btn">
+        ← Quay lại chọn gói
+      </a>
+      
+      <header>
+        <h1>🥫 Fluorite Lite</h1>
+        <p>Basic game enhancement features</p>
+      </header>
+      
+      <div class="card">
+        <div class="title">Giá Fluorite Lite</div>
+        
+        <div class="price-option">
+          <span class="period">Theo ngày</span>
+          <span class="price">55.000đ <span class="price-usd">(3$)</span></span>
+        </div>
+        
+        <div class="price-option">
+          <span class="period">Theo tuần</span>
+          <span class="price">160.000đ <span class="price-usd">(6$)</span></span>
+        </div>
+        
+        <div class="price-option">
+          <span class="period">Theo tháng</span>
+          <span class="price">350.000đ <span class="price-usd">(15$)</span></span>
+        </div>
+        
+        <div class="features">
+          <div class="feature-item">Aim assist</div>
+          <div class="feature-item">ESP (Extra Sensory Perception)</div>
+          <div class="feature-item">No recoil control</div>
+        </div>
+        
+        <button class="action-btn fluorite" onclick="buyNow('Fluorite Lite', 350000)">
+          🎮 Mua ngay
+        </button>
+        
+        <div class="contact-note" style="text-align: center; margin-top: 15px;">
+          📞 Liên hệ: <strong>0986 740 642</strong> để được tư vấn
+        </div>
+      </div>
+    </div>
+    
+    <!-- Màn hình 7: Fluorite Pro -->
+    <div id="screenFluoritePro" class="screen">
+      <a href="#" onclick="showScreen('screenFluorite')" class="back-btn">
+        ← Quay lại chọn gói
+      </a>
+      
+      <header>
+        <h1>👑 Fluorite Pro</h1>
+        <p>Advanced game features & capabilities</p>
+      </header>
+      
+      <div class="card">
+        <div class="title">Giá Fluorite Pro</div>
+        
+        <div class="price-option">
+          <span class="period">Theo tuần</span>
+          <span class="price">215.000đ <span class="price-usd">(10$)</span></span>
+        </div>
+        
+        <div class="price-option">
+          <span class="period">Theo tháng</span>
+          <span class="price">450.000đ <span class="price-usd">(20$)</span></span>
+        </div>
+        
+        <div class="features">
+          <div class="feature-item pro">Aim silent (không phát hiện)</div>
+          <div class="feature-item pro">Quấn máu nhanh 2x</div>
+          <div class="feature-item pro">Teleport 8m</div>
+          <div class="feature-item pro">Bắn xuyên tường</div>
+          <div class="feature-item pro">Chạy nhanh gấp 2x</div>
+          <div class="feature-item pro">Nhảy dù nhanh</div>
+        </div>
+        
+        <button class="action-btn fluorite" onclick="buyNow('Fluorite Pro', 450000)">
+          👑 Mua ngay
+        </button>
+        
+        <div class="contact-note" style="text-align: center; margin-top: 15px;">
+          📞 Liên hệ: <strong>0986 740 642</strong> để được tư vấn
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showScreen(screenId) {
+      // Ẩn tất cả màn hình
+      document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+      });
+      
+      // Hiện màn hình được chọn
+      document.getElementById(screenId).classList.add('active');
+      
+      // Scroll lên đầu trang
+      window.scrollTo(0, 0);
+    }
+    
+    function buyNow(productName, price) {
+      // Hiển thị thông báo mua hàng với SĐT
+      const message = `🛒 BẠN MUỐN MUA: ${productName}\n\n` +
+                     `💰 Giá: ${price.toLocaleString('vi-VN')}đ\n\n` +
+                     `📞 Vui lòng liên hệ:\n` +
+                     `📱 SĐT: 0986 740 642\n` +
+                     `💬 Zalo: 0986740642\n\n` +
+                     `👉 Cách mua:\n` +
+                     `1. Gọi/Zalo số trên\n` +
+                     `2. Cung cấp thông tin sản phẩm\n` +
+                     `3. Thanh toán COD hoặc chuyển khoản\n` +
+                     `4. Nhận sản phẩm ngay`;
+      
+      alert(message);
+      
+      // Tự động copy số điện thoại
+      navigator.clipboard.writeText('0986740642').then(() => {
+        console.log('✅ Đã copy số điện thoại');
+      });
+    }
+    
+    // Khởi động
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('✅ Shop Link Tweak chính thức đã sẵn sàng');
+      console.log('📞 SĐT liên hệ: 0986740642');
+      console.log('🌐 Domain: shoplinktweak.com');
+    });
+  </script>
+</body>
+</html>
